@@ -1,0 +1,42 @@
+{
+  "name": "@cendo91/media-player",
+  "version": "0.1.0",
+  "description": "A React 19 video player with native and custom controls, built on the HTML video element.",
+  "license": "UNLICENSED",
+  "type": "module",
+  "main": "./dist/VideoPlayer.js",
+  "types": "./dist/VideoPlayer.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/VideoPlayer.d.ts",
+      "default": "./dist/VideoPlayer.js"
+    },
+    "./styles.css": "./dist/styles.css"
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": [
+    "./dist/styles.css"
+  ],
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && sass --no-source-map --style=compressed src/video-player.scss dist/styles.css",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "prepack": "npm run build"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.17",
+    "react": "19.2.7",
+    "sass": "1.101.0",
+    "typescript": "5.9.3"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

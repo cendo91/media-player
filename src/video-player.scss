@@ -1,0 +1,260 @@
+.cendo-video-player,
+.cendo-video-player *,
+.cendo-video-player *::before,
+.cendo-video-player *::after {
+  box-sizing: border-box;
+}
+
+.cendo-video-player {
+  --video-progress-color: #3dd58f;
+  --video-progress-track: linear-gradient(to right, var(--video-progress-color) var(--video-progress), rgb(255 255 255 / 45%) 0);
+  --video-control-size: 2.75rem;
+
+  position: relative;
+  width: 100%;
+  aspect-ratio: var(--video-aspect-ratio, 16 / 9);
+  background: #0d0e12;
+  color: #fff;
+  -webkit-tap-highlight-color: transparent;
+
+  :is(button, input) { font: inherit; }
+
+  &[data-controls-visible],
+  &:has(:focus-visible) {
+    .cendo-video-player__controls {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+
+      @media (prefers-reduced-motion: no-preference) {
+        transform: none;
+        transition-delay: 0s;
+      }
+    }
+
+    .cendo-video-player__progress { opacity: 0; }
+  }
+
+  &[data-playing]:not([data-controls-visible]) .cendo-video-player__center-action:not(:focus-visible) {
+    opacity: 0;
+    pointer-events: none;
+
+    @media (prefers-reduced-motion: no-preference) {
+      transform: translate(-50%, -50%) scale(0.94);
+    }
+  }
+
+  :is(button, input):focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: -3px;
+  }
+
+  &:fullscreen {
+    width: 100%;
+    height: 100%;
+    background: #000;
+
+    .cendo-video-player__controls { padding-bottom: env(safe-area-inset-bottom, 0px); }
+    .cendo-video-player__progress { inset-block-end: env(safe-area-inset-bottom, 0px); }
+  }
+}
+
+.cendo-video-player__video {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.cendo-video-player__center-action {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  padding: 0;
+  transform: translate(-50%, -50%);
+  border: 0;
+  border-radius: 50%;
+  color: inherit;
+  background: rgb(0 0 0 / 58%);
+  cursor: pointer;
+
+  &[data-glass] {
+    $fallback-background: #5c6269;
+
+    background: $fallback-background;
+
+    @supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+      background: linear-gradient(145deg, rgb(255 255 255 / 24%), transparent 70%), rgb(255 255 255 / 8%);
+      -webkit-backdrop-filter: blur(7px) saturate(120%);
+      backdrop-filter: blur(7px) saturate(120%);
+      box-shadow: 0 2px 8px rgb(0 0 0 / 20%);
+    }
+
+    @media (prefers-reduced-transparency: reduce) {
+      background: $fallback-background;
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+      box-shadow: none;
+    }
+  }
+
+  :is(.cendo-video-player__play-icon, .cendo-video-player__pause-icon) { filter: drop-shadow(0 1px 1px rgb(0 0 0 / 28%)); }
+  .cendo-video-player__play-icon { margin-inline-start: 0.125rem; }
+}
+
+.cendo-video-player__progress {
+  position: absolute;
+  inset: auto 0 0;
+  height: 0.125rem;
+  background: var(--video-progress-track);
+  pointer-events: none;
+}
+
+.cendo-video-player__controls {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  align-items: center;
+  min-height: var(--video-control-size);
+  background: linear-gradient(transparent, rgb(0 0 0 / 88%));
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+
+  button {
+    display: grid;
+    flex: 0 0 var(--video-control-size);
+    place-items: center;
+    min-height: var(--video-control-size);
+    padding: 0;
+    border: 0;
+    color: inherit;
+    background: transparent;
+    cursor: pointer;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cendo-video-player__center-action { transition: opacity 180ms ease, transform 180ms ease-out; }
+  .cendo-video-player__progress { transition: opacity 180ms ease; }
+
+  .cendo-video-player__controls {
+    transform: translateY(0.375rem);
+    transition: opacity 180ms ease, transform 180ms ease, visibility 0s linear 180ms;
+  }
+}
+
+.cendo-video-player__time {
+  flex: none;
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+@mixin seek-thumb {
+  width: 0.75rem;
+  height: 0.75rem;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.cendo-video-player__seek {
+  flex: 1;
+  min-width: 0;
+  height: var(--video-control-size);
+  margin: 0 0.5rem;
+  appearance: none;
+  background: var(--video-progress-track) center / 100% 0.1875rem no-repeat;
+  cursor: pointer;
+  touch-action: none;
+
+  &::-webkit-slider-thumb {
+    appearance: none;
+    @include seek-thumb;
+  }
+
+  &::-moz-range-thumb { @include seek-thumb; }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+}
+
+.cendo-video-player__play-icon {
+  width: 0;
+  height: 0;
+  border-block: 0.5625rem solid transparent;
+  border-inline-start: 0.875rem solid currentColor;
+}
+
+.cendo-video-player__pause-icon {
+  width: 0.875rem;
+  height: 1.125rem;
+  border-inline: 0.25rem solid currentColor;
+}
+
+.cendo-video-player__mute-icon {
+  display: flex;
+  align-items: center;
+  width: 1.25rem;
+  height: 1rem;
+
+  &::before {
+    width: 0.6875rem;
+    height: 100%;
+    background: currentColor;
+    clip-path: polygon(0 33%, 38% 33%, 100% 0, 100% 100%, 38% 67%, 0 67%);
+    content: "";
+  }
+
+  &::after {
+    width: 0.44rem;
+    height: 0.75rem;
+    border-inline-end: 2px solid currentColor;
+    border-radius: 50%;
+    content: "";
+  }
+
+  &[data-muted]::after {
+    width: 0.5rem;
+    height: 0.5rem;
+    margin-inline-start: 0.0625rem;
+    border: 0;
+    border-radius: 0;
+    background: linear-gradient(45deg, transparent 40%, currentColor 40% 60%, transparent 60%),
+      linear-gradient(-45deg, transparent 40%, currentColor 40% 60%, transparent 60%);
+  }
+}
+
+.cendo-video-player__fullscreen-icon {
+  width: 1rem;
+  aspect-ratio: 1;
+  border: 2px solid currentColor;
+  mask: linear-gradient(#000 0 0) left top / 40% 40% no-repeat,
+    linear-gradient(#000 0 0) right top / 40% 40% no-repeat,
+    linear-gradient(#000 0 0) left bottom / 40% 40% no-repeat,
+    linear-gradient(#000 0 0) right bottom / 40% 40% no-repeat;
+
+  &[data-fullscreen] { transform: rotate(45deg) scale(0.8); }
+}
+
+.cendo-video-player__feedback {
+  position: absolute;
+  inset: auto auto calc(var(--video-control-size) + 0.5rem) 50%;
+  width: max-content;
+  max-width: calc(100% - 1rem);
+  padding: 0.375rem 0.625rem;
+  transform: translateX(-50%);
+  border-radius: 0.375rem;
+  background: rgb(0 0 0 / 82%);
+  font-size: 0.8125rem;
+  pointer-events: none;
+
+  &:empty { padding: 0; }
+}
