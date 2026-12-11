@@ -5,7 +5,7 @@
 ## 安装
 
 ```sh
-npm install @cendo91/media-player@0.1.0
+npm install @cendo91/media-player@0.1.1
 ```
 
 在应用入口导入一次样式。Next.js App Router 项目可在 `app/layout.tsx` 中导入。
@@ -54,7 +54,7 @@ export function Trailer() {
 
 ## 构建与发布
 
-构建需要 Node.js 20.19 或更高版本。解压到独立目录，在项目根目录执行下列命令。发布前把 `package.json` 中的包名、版本和许可证按实际情况确认，当前许可证字段为 `UNLICENSED`。
+构建需要 Node.js 20.19 或更高版本。解压到独立目录，在项目根目录执行下列命令。发布前把 `package.json` 中的包名和版本按实际情况确认，当前许可证为 MIT。
 
 ```sh
 npm install
@@ -63,14 +63,18 @@ npm run build
 npm pack --dry-run
 ```
 
-将源码目录提交到 GitHub。创建空仓库后，把下面命令中的 GitHub 仓库地址替换为实际地址再运行。
+源码托管在 GitHub 的公开仓库 [cendo91/media-player](https://github.com/cendo91/media-player)（MIT 许可证）。
 
 ```sh
 git init -b main
 git add .
 git commit -m "Initial release of Media Player"
-git remote add origin <GitHub 仓库地址>
+git remote add origin git@github.com:cendo91/media-player.git
 git push -u origin main
 ```
 
 使用对所配置 scope 有发布权限的 npm 账号。执行 `npm login` 后运行 `npm publish`。包已配置为公开发布，发布前的 `prepack` 会重新生成 ESM、类型声明和 CSS。发布流程见 [npm 官方说明](https://docs.npmjs.com/creating-and-publishing-scoped-public-packages/)。
+
+## 许可证
+
+[MIT](./LICENSE) © 2026 Cendo

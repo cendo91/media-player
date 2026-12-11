@@ -1,9 +1,25 @@
 {
   "name": "@cendo91/media-player",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A React 19 video player with native and custom controls, built on the HTML video element.",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cendo91/media-player.git"
+  },
+  "homepage": "https://github.com/cendo91/media-player#readme",
+  "bugs": {
+    "url": "https://github.com/cendo91/media-player/issues"
+  },
+  "keywords": [
+    "react",
+    "react-19",
+    "video",
+    "video-player",
+    "media-player",
+    "typescript"
+  ],
   "main": "./dist/VideoPlayer.js",
   "types": "./dist/VideoPlayer.d.ts",
   "exports": {
